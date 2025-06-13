@@ -80,3 +80,31 @@ flowchart TD
     ogm_B <==>|OpenCloudMesh Protocol| ogm_C
     ogm_A <==>|OpenCloudMesh Protocol| ogm_C
 ```
+# Funding
+
+<img 
+    style="display: block; 
+           margin-left: auto;
+           margin-right: auto;
+           width: 40%;
+           max-width: 20em;
+           margin-top: 5em;"
+    height="auto"
+    width="40%"
+    src="res/img/BMFTR_en_DTP_CMYK_gef_durch.jpg" 
+    alt="With funding from the: Federal Ministry of Research, Technology and Space">
+</img>
+
+
+<img 
+    style="display: block; 
+           margin-left: auto;
+           margin-right: auto;
+           width: 40%;
+           max-width: 20em;
+           margin-top: 5em;"
+    height="auto"
+    width="40%"
+    src="res/img/logo-prototype-fund.png" 
+    alt="Prototype Fund">
+</img>
