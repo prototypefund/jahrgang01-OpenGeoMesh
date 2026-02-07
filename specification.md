@@ -41,8 +41,12 @@ Typical flow:
 
 ### 4.1 OpenCloudMesh
 
-OpenCloudMesh is used to exchange share invitations and rights between servers.  This enables 
-federated share negotiation without pre-sharing credentials or endpoints.
+[OpenCloudMesh][5] is used to exchange share invitations and rights between servers.  This enables 
+federated share negotiation without pre-sharing credentials or endpoints. The current speci
+
+The minimum required supported version of OpenCloudMesh is [1.2.0][6].
+
+OpenGeoMesh requires the support of share protocol `opengeomesh` and resourceType `ogcapi`.
 
 ### 4.2 OGC API – Features
 
@@ -69,15 +73,107 @@ SDXF-compliant map data within OGC API responses.
 
 ## 5. Protocol Concepts
 
-### 5.1 Share Message
+### 5.1 Share Negotiation
 
-Shares contain:
+While most implementations of OpenCloudMesh use WebDAV for file sharing, OpenCloudMesh is capable 
+of exchanging shares for arbitrary protocols. OpenGeoMesh specifies an additional protocol and resource
+type to enable the exchange of shares of OGC API collections.
 
-* Owner identity
-* Protocol identifier (e.g., `"opengeomesh"`)
-* Resource URI
-* Shared secret/token
-* Resource type (e.g., `"ogcapi"`) ([opengeomesh.org][2])
+<!-- {% mermaid() %} -->
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart LR
+ subgraph ocm_a["OpenCloudMesh"]
+        P["Protocol<br>*opengeomesh*"]
+  end
+ subgraph a["Sending Server"]
+        ocm_a
+        R["Resource<br>*ogcapi*"]
+  end
+ subgraph b["Receiving Server"]
+        ocm_b["OpenCloudMesh"]
+        pc["Protocol Client"]
+  end
+    R --> P
+    ocm_a -- send share --> ocm_b
+    ocm_a -- Discovery --> ocm_b
+    ocm_b -- protocol<br>properties --> pc
+    P <== data access ==> pc
+```
+<!-- {% end %} -->
+
+## ResourceType `ogcapi`
+
+OpenGeoMesh defines the new `ResourceType` `"ogcapi"` which represents an individual OGC API
+collection which can be shared.
+
+## Protocol `opengeomesh`
+
+OpenGeoMesh defines the new `Protocol` `"opengeomesh"` for accessing a shared `"ogcapi"` resource. 
+Shares with protocol `"opengeomesh"` will provide an URI for accessing the share, a shared secret
+which needs to be included in requests as "Authorization: Bearer" Header.
+The URI can be either absolute or relative to basepath advertised for `opengeomesh` in Discovery.
+Optionally an URI to an OpenAPI description for the shared collection can be provided, also
+requiring authorization via the shared secret.
+
+Support for the `opengeomesh` protocol and `ogcapi` resources MUST be advertised via Discovery.
+```json
+{
+  "enabled": true,
+  "apiVersion": "1.2.2",
+  "endPoint": "https://receiving-server.example.org",
+  "provider": "Freiwillige Feuerwehr Empfänger",
+  "resourceTypes": [
+    {
+      "name": "ogcapi",
+      "shareTypes": [
+        "user"
+      ],
+      "protocols": {
+        "opengeomesh": "/ogm"
+      }
+    }
+  ],
+  "capabilities": [
+    "protocol-object"
+  ],
+  "criteria": [
+    "http-request-signatures"
+  ],
+  "publicKey": {
+    "keyId": "https://receiving-server.example.org/.well-known/ocm#signature",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAYAl7r+4Dg9oXCRqsLmVzSYk90WXsd/9VWGCvtrgtToM=\n-----END PUBLIC KEY-----\n"
+  }
+}
+```
+
+OpenGeoMesh Shares can be sent to supporting OCM Servers as follows:
+
+```json
+{
+    "name": "Collection Title",
+    "owner": "owner@sending-server.example.org",
+    "protocol": {
+        "name": "multi",
+        "opengeomesh": {
+            // Shared Secret
+            "sharedSecret": "62t9uHwRuhu6AQRoNDLqsSEM6iAGniPf6",    
+            // Share is accessible at https://sending-server.example.org/ogm/883fbc59-2dd8-4c12-b827-387e2d56c9f8
+            "uri": "883fbc59-2dd8-4c12-b827-387e2d56c9f8",          
+            // OpenAPI Spec is accessible at https://sending-server.example.org/ogm/883fbc59-2dd8-4c12-b827-387e2d56c9f8/api
+            "service-desc": "883fbc59-2dd8-4c12-b827-387e2d56c9f8/api"
+        },
+    },
+    "providerId": "883fbc59-2dd8-4c12-b827-387e2d56c9f8",
+    "resourceType": "ogcapi",
+    "sender": "sender@sending-server.example.org",
+    "shareType": "user",
+    "shareWith": "recipient@receiving-server.example.org",
+}
+```
 
 ### 5.2 Discovery & Access
 
@@ -135,4 +231,6 @@ An implementation is considered **OpenGeoMesh-compliant** if it:
 [2]: https://opengeomesh.org/posts/concept "Konzept (Entwurf)"
 [3]: https://github.com/einsatzverwaltung/SituationDataXchangeFormat "Situation Data Xchange Format (SDXF)"
 [4]: https://github.com/einsatzverwaltung/SituationDataXchangeFormat/blob/main/SituationMapJson.md "SituationDataXchangeFormat/SituationMapJson.md at main"
+[5]: https://github.com/cs3org/OCM-API "OpenCloudMesh"
+[6]: https://github.com/cs3org/OCM-API/blob/v1.2.0/IETF-RFC.md "OpenCloudMesh Version 1.2.0"
 
