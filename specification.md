@@ -56,6 +56,26 @@ Once a share is established, map data is accessed using OGC API – Features end
 * `/collections/{id}` – layer metadata
 * `/collections/{id}/items` – GeoJSON features
 
+The OGC API Standards are structured in separate interfaces and building blocks. OpenGeoMesh requires
+at least following interfaces and building blocks. 
+The implementation of additional OGC API interfaces and building blocks is possible to enable 
+additional features.
+
+* [OGC API - Common](https://ogcapi.ogc.org/common/)
+  * [OGC API - Common - Part 1: Core](https://docs.ogc.org/is/19-072/19-072.html)
+  * [OGC API - Common - Part 2: Collections](http://docs.ogc.org/DRAFTS/20-024.html)
+* [OGC API - Features](https://ogcapi.ogc.org/features/) 
+  * [OGC API - Features - Part 1: Core Version 1.0.1](https://docs.opengeospatial.org/is/17-069r4/17-069r4.html)
+  * [OGC API - Features - Part 4: Create, Replace, Update and Delete 1.0.0-draft](https://docs.ogc.org/DRAFTS/20-002r1.html) (for writable shares)
+
+OpenGeoMesh only mandates the Encoding [JSON](https://docs.ogc.org/DRAFTS/20-024.html#rc_json) for 
+collections and [GeoJSON](https://docs.ogc.org/is/17-069r4/17-069r4.html#_requirements_class_geojson)
+for items.
+
+> See the [OGC API Workshop](https://ogcapi-workshop.ogc.org/api-deep-dive/features/) for an approachable
+> summary. Existing implementations can be found at [https://features.developer.ogc.org/#implementations].
+
+
 ### 4.3 Situation Data Exchange Format (SDXF)
 
 The **Situation Data Exchange Format (SDXF)** is a modular convention for exchanging situation 
@@ -75,9 +95,10 @@ SDXF-compliant map data within OGC API responses.
 
 ### 5.1 Share Negotiation
 
-While most implementations of OpenCloudMesh use WebDAV for file sharing, OpenCloudMesh is capable 
-of exchanging shares for arbitrary protocols. OpenGeoMesh specifies an additional protocol and resource
-type to enable the exchange of shares of OGC API collections.
+While most implementations of OpenCloudMesh use WebDAV (`Protocol`) for file (`ResourceType`) 
+sharing, OpenCloudMesh is capable of exchanging shares for arbitrary protocols. OpenGeoMesh 
+specifies an additional protocol and resource type to enable the exchange of shares of OGC API 
+collections.
 
 <!-- {% mermaid() %} -->
 ```mermaid
@@ -119,13 +140,15 @@ The URI can be either absolute or relative to basepath advertised for `opengeome
 Optionally an URI to an OpenAPI description for the shared collection can be provided, also
 requiring authorization via the shared secret.
 
-Support for the `opengeomesh` protocol and `ogcapi` resources MUST be advertised via Discovery.
+Support for the `opengeomesh` protocol and `ogcapi` resources MUST be advertised via the Discovery 
+Endpoint at https://fqdn/.well-known/ocm
+
 ```json
 {
   "enabled": true,
   "apiVersion": "1.2.2",
   "endPoint": "https://receiving-server.example.org",
-  "provider": "Freiwillige Feuerwehr Empfänger",
+  "provider": "Freiwillige Feuerwehr Musterstadt",
   "resourceTypes": [
     {
       "name": "ogcapi",
