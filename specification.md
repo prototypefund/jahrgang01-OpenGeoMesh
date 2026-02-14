@@ -21,14 +21,6 @@ model; instead it builds on:
 * **OGC API** for geospatial data access
 * (optional) **Situation Data Exchange Format (SDXF)** for representing situation maps in GeoJSON
 
-## 3. Architecture & Workflow
-
-OpenGeoMesh consists of:
-
-1. **Share negotiation** using OpenCloudMesh shares
-2. **Data access** via OGC API endpoints (typically Features)
-3. **Situation map representation** based on SDXF GeoJSON conventions
-
 Typical flow:
 
 * A sender shares a specific map collection from the Sending Server via OpenCloudMesh
@@ -37,9 +29,9 @@ Typical flow:
   Server proxies OGC API requests to the Sending Server using the Share Credentials.
 * Shared situation maps conform to SDXF GeoJSON representation.
 
-## 4. Standards Dependencies
+## 3. Standards Dependencies
 
-### 4.1 OpenCloudMesh
+### 3.1 OpenCloudMesh
 
 [OpenCloudMesh][5] is used to exchange share invitations and rights between servers.  This enables 
 federated share negotiation without pre-sharing credentials or endpoints. The current speci
@@ -48,7 +40,7 @@ The minimum required supported version of OpenCloudMesh is [1.2.0][6].
 
 OpenGeoMesh requires the support of share protocol `opengeomesh` and resourceType `ogcapi`.
 
-### 4.2 OGC API – Features
+### 3.2 OGC API – Features
 
 Once a share is established, map data is accessed using OGC API – Features endpoints such as:
 
@@ -76,7 +68,7 @@ for items.
 > summary. Existing implementations can be found at [https://features.developer.ogc.org/#implementations].
 
 
-### 4.3 Situation Data Exchange Format (SDXF)
+### 3.3 Situation Data Exchange Format (SDXF)
 
 The **Situation Data Exchange Format (SDXF)** is a modular convention for exchanging situation 
 information between systems in the context of emergency management and situational awareness. It 
@@ -91,9 +83,9 @@ represent georeferenced situation maps in a standardised way. ([GitHub][4])
 This format ensures consistency of geospatial features and associated properties when embedding 
 SDXF-compliant map data within OGC API responses.
 
-## 5. Protocol Concepts
+## 4. Protocol Concepts
 
-### 5.1 Share Negotiation
+### 4.1 Share Negotiation
 
 While most implementations of OpenCloudMesh use WebDAV (`Protocol`) for file (`ResourceType`) 
 sharing, OpenCloudMesh is capable of exchanging shares for arbitrary protocols. OpenGeoMesh 
@@ -198,18 +190,18 @@ OpenGeoMesh Shares can be sent to supporting OCM Servers as follows:
 }
 ```
 
-### 5.2 Discovery & Access
+### 4.2 Discovery & Access
 
 Discovery metadata indicates available OGC API endpoints and requirements for access 
 (authentication/authorization). The receiver then uses standard HTTP or OGC API clients to retrieve 
 shared data after negotiation.
 
-### 5.3 Authentication
+### 4.3 Authentication
 
 Shared resources are accessed via bearer tokens or other secure credentials. OGC API security best 
 practices apply.
 
-## 6. Situation Map Representation
+## 5. Situation Map Representation
 
 Maps exchanged under OpenGeoMesh follow SDXF’s GeoJSON conventions:
 
@@ -220,13 +212,13 @@ Maps exchanged under OpenGeoMesh follow SDXF’s GeoJSON conventions:
 This allows clients retrieving OGC API data to parse situation maps reliably and integrate them into 
 their internal UI/workflows.
 
-## 7. Security
+## 6. Security
 
 * Federation uses secure share negotiation
 * Data access adheres to HTTPS/TLS and API token practices
 * Optional additional controls (OAuth2, mTLS) as implemented
 
-## 8. Compliance Criteria
+## 7. Compliance Criteria
 
 An implementation is considered **OpenGeoMesh-compliant** if it:
 
@@ -234,7 +226,7 @@ An implementation is considered **OpenGeoMesh-compliant** if it:
 2. Serves or consumes geospatial data via OGC API
 3. Produces/consumes SDXF GeoJSON-based map representations
 
-## 9. Terminology
+## 8. Terminology
 
 | Term     | Meaning                                               |
 | -------- | ----------------------------------------------------- |
@@ -244,7 +236,7 @@ An implementation is considered **OpenGeoMesh-compliant** if it:
 | OGC API  | Standard for geospatial data access                   |
 | SDXF     | Situation Data Exchange Format for map representation |
 
-## 10. References
+## 9. References
 
 * OpenGeoMesh official site — federated map sharing protocol description ([opengeomesh.org][1])
 * OpenGeoMesh concept draft — share and API integration ([opengeomesh.org][2])
