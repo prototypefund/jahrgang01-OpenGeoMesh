@@ -8,8 +8,8 @@
 ## 1. Introduction
 
 OpenGeoMesh is a lightweight, standards-based protocol for federated sharing and collaboration on 
-private situation maps. It was designed to allow secure exchange and joint work on geospatial maps 
-between organisations and tools during incidents or cross-agency operations. ([opengeomesh.org][1])
+private situation maps. It allows secure exchange and joint work on geospatial maps between 
+organisations and tools during incidents or cross-agency operations.
 
 ## 2. Scope
 
@@ -72,12 +72,12 @@ for items.
 
 The **Situation Data Exchange Format (SDXF)** is a modular convention for exchanging situation 
 information between systems in the context of emergency management and situational awareness. It 
-includes a specification for **situation maps based on GeoJSON** (`situationmap.schema.json`). ([GitHub][3])
+includes a specification for situation maps based on GeoJSON (`situationmap.schema.json`). ([GitHub][3])
 
 SDXF defines:
 
 * A set of JSON Schema files for various modules (metadata, incident, units, etc.)
-* A **GeoJSON-based situation map schema** under the name `situationmap.schema.json`, used to 
+* A GeoJSON-based situation map schema under the name `situationmap.schema.json`, used to 
 represent georeferenced situation maps in a standardised way. ([GitHub][4])
 
 This format ensures consistency of geospatial features and associated properties when embedding 
