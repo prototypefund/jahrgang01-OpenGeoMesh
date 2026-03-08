@@ -5,6 +5,14 @@
 
 **Status:** Informational Draft
 
+[1. Introduction](#1-introduction)
+
+[2. Scope](#2-scope)
+
+[3. Standards Dependencies](#3-standards-dependencies)
+
+[4. Protocol Concepts](#4-protocol-concepts)
+
 ## 1. Introduction
 
 OpenGeoMesh is a lightweight, standards-based protocol for federated sharing and collaboration on 
