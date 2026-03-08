@@ -79,9 +79,9 @@ sequenceDiagram
 ### 3.1 OpenCloudMesh
 
 [OpenCloudMesh][5] is used to exchange share invitations and rights between servers.  This enables 
-federated share negotiation without pre-sharing credentials or endpoints. The current speci
+federated share negotiation without pre-sharing credentials or endpoints.
 
-The minimum required supported version of OpenCloudMesh is [1.2.0][6].
+The minimum required supported version of OpenCloudMesh is [1.3.0][6].
 
 OpenGeoMesh requires the support of share protocol `opengeomesh` and resourceType `ogcapi`.
 
@@ -110,20 +110,23 @@ collections and [GeoJSON](https://docs.ogc.org/is/17-069r4/17-069r4.html#_requir
 for items.
 
 > See the [OGC API Workshop](https://ogcapi-workshop.ogc.org/api-deep-dive/features/) for an approachable
-> summary. Existing implementations can be found at [https://features.developer.ogc.org/#implementations].
+> summary. Existing implementations can be found at [](https://features.developer.ogc.org/#implementations).
 
 
 ### 3.3 Situation Data Exchange Format (SDXF)
 
-The **Situation Data Exchange Format (SDXF)** is a modular convention for exchanging situation 
-information between systems in the context of emergency management and situational awareness. It 
-includes a specification for situation maps based on GeoJSON (`situationmap.schema.json`). ([GitHub][3])
+The [Situation Data Exchange Format (SDXF)][3] is a JSON based format for exchanging information 
+on incidents, units and patients between emergency management systems. It 
+includes a specification for situation maps based on GeoJSON (`situationmap.schema.json`).
 
-SDXF defines:
+[SituationMapJson v0.3][4] defines custom GeoJSON properties for styling geometries to represent
+situation maps:
 
-* A set of JSON Schema files for various modules (metadata, incident, units, etc.)
-* A GeoJSON-based situation map schema under the name `situationmap.schema.json`, used to 
-represent georeferenced situation maps in a standardised way. ([GitHub][4])
+* Representation of tactical signs according to DV102 as GeoJSON Point Features.
+* Representation of affected areas according to DV102 as GeoJSON Polygon Features.
+* Representation of fronts and evacuation ways as GeoJSON LineString Features.
+* Fallback to [Simplestyle Spec v1.1](https://github.com/mapbox/simplestyle-spec/tree/master/1.1.0)
+  to style arbitrary GeoJSON Features.
 
 This format ensures consistency of geospatial features and associated properties when embedding 
 SDXF-compliant map data within OGC API responses.
@@ -136,32 +139,6 @@ While most implementations of OpenCloudMesh use WebDAV (`Protocol`) for file (`R
 sharing, OpenCloudMesh is capable of exchanging shares for arbitrary protocols. OpenGeoMesh 
 specifies an additional protocol and resource type to enable the exchange of shares of OGC API 
 collections.
-
-<!-- {% mermaid() %} -->
-```mermaid
----
-config:
-  layout: elk
----
-flowchart LR
- subgraph ocm_a["OpenCloudMesh"]
-        P["Protocol<br>*opengeomesh*"]
-  end
- subgraph a["Sending Server"]
-        ocm_a
-        R["Resource<br>*ogcapi*"]
-  end
- subgraph b["Receiving Server"]
-        ocm_b["OpenCloudMesh"]
-        pc["Protocol Client"]
-  end
-    R --> P
-    ocm_a -- send share --> ocm_b
-    ocm_a -- Discovery --> ocm_b
-    ocm_b -- protocol<br>properties --> pc
-    P <== data access ==> pc
-```
-<!-- {% end %} -->
 
 ## ResourceType `ogcapi`
 
@@ -183,7 +160,7 @@ Endpoint at https://fqdn/.well-known/ocm
 ```json
 {
   "enabled": true,
-  "apiVersion": "1.2.2",
+  "apiVersion": "1.3.0",
   "endPoint": "https://receiving-server.example.org",
   "provider": "Freiwillige Feuerwehr Musterstadt",
   "resourceTypes": [
@@ -246,7 +223,7 @@ shared data after negotiation.
 Shared resources are accessed via bearer tokens or other secure credentials. OGC API security best 
 practices apply.
 
-## 5. Situation Map Representation
+## 4.4. Situation Map Representation
 
 Maps exchanged under OpenGeoMesh follow SDXF’s GeoJSON conventions:
 
@@ -257,13 +234,13 @@ Maps exchanged under OpenGeoMesh follow SDXF’s GeoJSON conventions:
 This allows clients retrieving OGC API data to parse situation maps reliably and integrate them into 
 their internal UI/workflows.
 
-## 6. Security
+## 5. Security Considerations
 
 * Federation uses secure share negotiation
 * Data access adheres to HTTPS/TLS and API token practices
 * Optional additional controls (OAuth2, mTLS) as implemented
 
-## 7. Compliance Criteria
+## 6. Compliance Criteria
 
 An implementation is considered **OpenGeoMesh-compliant** if it:
 
@@ -271,17 +248,7 @@ An implementation is considered **OpenGeoMesh-compliant** if it:
 2. Serves or consumes geospatial data via OGC API
 3. Produces/consumes SDXF GeoJSON-based map representations
 
-## 8. Terminology
-
-| Term     | Meaning                                               |
-| -------- | ----------------------------------------------------- |
-| Share    | Federated share of a map resource                     |
-| Sender   | Originating server                                    |
-| Receiver | Consumer of the shared data                           |
-| OGC API  | Standard for geospatial data access                   |
-| SDXF     | Situation Data Exchange Format for map representation |
-
-## 9. References
+## 7. References
 
 * OpenGeoMesh official site — federated map sharing protocol description ([opengeomesh.org][1])
 * OpenGeoMesh concept draft — share and API integration ([opengeomesh.org][2])
@@ -290,7 +257,7 @@ An implementation is considered **OpenGeoMesh-compliant** if it:
 [1]: https://opengeomesh.org/en/ "OpenGeoMesh"
 [2]: https://opengeomesh.org/posts/concept "Konzept (Entwurf)"
 [3]: https://github.com/einsatzverwaltung/SituationDataXchangeFormat "Situation Data Xchange Format (SDXF)"
-[4]: https://github.com/einsatzverwaltung/SituationDataXchangeFormat/blob/main/SituationMapJson.md "SituationDataXchangeFormat/SituationMapJson.md at main"
+[4]: https://github.com/einsatzverwaltung/SituationDataXchangeFormat/blob/main/SituationMapJson.md "SituationDataXchangeFormat/SituationMapJson.md"
 [5]: https://github.com/cs3org/OCM-API "OpenCloudMesh"
-[6]: https://github.com/cs3org/OCM-API/blob/v1.2.0/IETF-RFC.md "OpenCloudMesh Version 1.2.0"
+[6]: https://github.com/cs3org/OCM-API/blob/v1.3.0/IETF-RFC.md "OpenCloudMesh Version 1.3.0"
 
