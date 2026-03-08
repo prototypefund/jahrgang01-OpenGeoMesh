@@ -8,8 +8,8 @@
 ## 1. Introduction
 
 OpenGeoMesh is a lightweight, standards-based protocol for federated sharing and collaboration on 
-private situation maps. It allows secure exchange and joint work on geospatial maps between 
-organisations and tools during incidents or cross-agency operations.
+private geospatial data. It allows secure exchange and joint work on geospatial maps between 
+organisations and tools, e.g. during incidents between emergency services.
 
 ## 2. Scope
 
@@ -23,11 +23,48 @@ model; instead it builds on:
 
 Typical flow:
 
-* A sender shares a specific map collection from the Sending Server via OpenCloudMesh
+* A sender shares access to a specific map collection from the Sending Server via a OpenCloudMesh
+  share containing metadata and access credentials
 * The receiver accepts via OpenCloudMesh protocol
 * The receiver fetches shared map data via OGC API endpoints on the Receiving Server. The Receiving
   Server proxies OGC API requests to the Sending Server using the Share Credentials.
-* Shared situation maps conform to SDXF GeoJSON representation.
+* Shared situation maps are rendered using the SituationDataXchangeFormat.
+
+```mermaid
+sequenceDiagram
+    actor Sender
+    participant OGC_API_Server@{ "type" : "database" }
+
+    Sender ->> SendingServer: Share a map collection
+
+    rect rgb(200, 200, 200)
+        note right of SendingServer: OpenCloudmesh
+        SendingServer ->> ReceivingServer: NewShare
+
+        participant MapClient
+        actor Receiver
+        ReceivingServer -) Receiver: Notify Receiver of Share
+
+        Receiver -->> ReceivingServer: Accept Share
+        ReceivingServer -->> SendingServer: Acceptance Notification
+    end
+
+    Receiver ->> MapClient: Access Share
+    rect rgb(200, 200, 200)
+        note right of OGC_API_Server: OGC API
+        MapClient ->> ReceivingServer: Get collection
+        ReceivingServer ->> SendingServer: Get Collection
+        SendingServer ->> OGC_API_Server: Get Collection
+        OGC_API_Server -->> SendingServer: Collection
+        SendingServer -->> ReceivingServer: Collection
+        ReceivingServer -->> MapClient: Collection
+
+    end
+        opt SDXF
+            MapClient -->> MapClient: Render SDXF
+        end
+        MapClient -->> Receiver: Map Display
+```
 
 ## 3. Standards Dependencies
 
