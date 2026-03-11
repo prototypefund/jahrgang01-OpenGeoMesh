@@ -47,6 +47,8 @@ sequenceDiagram
 
     rect rgb(200, 200, 200)
         note right of SendingServer: OpenCloudmesh
+        SendingServer ->> ReceivingServer: Discovery
+        ReceivingServer -->> SendingServer: Endpoints and Capabilities
         SendingServer ->> ReceivingServer: NewShare
 
         participant MapClient
@@ -135,24 +137,32 @@ SDXF-compliant map data within OGC API responses.
 
 ### 4.1 Share Negotiation
 
+In order to send a share the sender needs to provide the OCM Address of the recipient, e.g. 
+`user@receiving-server.example.org` to their server.
+The Sending Server discovers capabilities, supported protocols, resource types and endpoints
+via the FQDN part of the OCM Address at `https://<FQDN>/.well-known/ocm`. See the [section on
+Discovery](https://www.ietf.org/archive/id/draft-ietf-ocm-open-cloud-mesh-03.html#name-ocm-api-discovery) 
+in the OCM Specification for binding details. 
+
 While most implementations of OpenCloudMesh use WebDAV (`Protocol`) for file (`ResourceType`) 
 sharing, OpenCloudMesh is capable of exchanging shares for arbitrary protocols. OpenGeoMesh 
 specifies an additional protocol and resource type to enable the exchange of shares of OGC API 
 collections.
 
-## ResourceType `ogcapi`
+*  ResourceType `ogcapi`
 
-OpenGeoMesh defines the new `ResourceType` `"ogcapi"` which represents an individual OGC API
-collection which can be shared.
+    OpenGeoMesh defines the new `ResourceType` `"ogcapi"` which represents an individual OGC API
+    collection which can be shared. This includes the collection details as well as all subresources
+    of this collection like the content and the /items subpath.
 
-## Protocol `opengeomesh`
+* Protocol `opengeomesh`
 
-OpenGeoMesh defines the new `Protocol` `"opengeomesh"` for accessing a shared `"ogcapi"` resource. 
-Shares with protocol `"opengeomesh"` will provide an URI for accessing the share, a shared secret
-which needs to be included in requests as "Authorization: Bearer" Header.
-The URI can be either absolute or relative to basepath advertised for `opengeomesh` in Discovery.
-Optionally an URI to an OpenAPI description for the shared collection can be provided, also
-requiring authorization via the shared secret.
+    OpenGeoMesh defines the new `Protocol` `"opengeomesh"` for accessing a shared `"ogcapi"` resource. 
+    Shares with protocol `"opengeomesh"` will provide an URI for accessing the share and a shared secret
+    which needs to be included in requests as "Authorization: Bearer" Header.
+    The URI can be either absolute or relative to basepath advertised for `opengeomesh` in Discovery.
+    Optionally an URI to an OpenAPI description for the shared collection can be provided, also
+    requiring authorization via the shared secret.
 
 Support for the `opengeomesh` protocol and `ogcapi` resources MUST be advertised via the Discovery 
 Endpoint at https://fqdn/.well-known/ocm
@@ -178,7 +188,7 @@ Endpoint at https://fqdn/.well-known/ocm
     "protocol-object"
   ],
   "criteria": [
-    "http-request-signatures"
+    "http-request-signatures" // OpenGeoMesh Servers SHOULD require request signatures to authenticate remote OGM Servers.
   ],
   "publicKey": {
     "keyId": "https://receiving-server.example.org/.well-known/ocm#signature",
@@ -212,16 +222,20 @@ OpenGeoMesh Shares can be sent to supporting OCM Servers as follows:
 }
 ```
 
-### 4.2 Discovery & Access
+### 4.2 Accessing a received share
 
-Discovery metadata indicates available OGC API endpoints and requirements for access 
-(authentication/authorization). The receiver then uses standard HTTP or OGC API clients to retrieve 
-shared data after negotiation.
+TODO
+ * The ReceivingServer provides the recipient with some interface to access the received share.
+ * The ReceivingServer executes requests on behalf of the recipient using the credentials provided with the share.
+ * Clarify: Requests of are signed using the public key of the ReceivingServer
+ * The ReceivingServer sends requests for a share either to the absolute uri in the share details or uses the endpoint
+ from Discovery with a relative URI
+ * The ReceivingServer should respect Cache Headers to reduce transfer volume
+ * For `"ogcapi"` resources: The ReceivingServer MUST re-write links for the recipient to point to the ReceivingServer.
 
-### 4.3 Authentication
+### 4.3 Accepting, Declining or Deleting a Share
 
-Shared resources are accessed via bearer tokens or other secure credentials. OGC API security best 
-practices apply.
+TODO
 
 ## 4.4. Situation Map Representation
 
