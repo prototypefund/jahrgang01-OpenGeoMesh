@@ -222,16 +222,30 @@ OpenGeoMesh Shares can be sent to supporting OCM Servers as follows:
 }
 ```
 
-### 4.2 Accessing a received share
+### 4.2 Providing access to a shared resource
 
 TODO
- * The ReceivingServer provides the recipient with some interface to access the received share.
- * The ReceivingServer executes requests on behalf of the recipient using the credentials provided with the share.
- * Clarify: Requests of are signed using the public key of the ReceivingServer
- * The ReceivingServer sends requests for a share either to the absolute uri in the share details or uses the endpoint
- from Discovery with a relative URI
- * The ReceivingServer should respect Cache Headers to reduce transfer volume
- * For `"ogcapi"` resources: The ReceivingServer MUST re-write links for the recipient to point to the ReceivingServer.
+
+### 4.2 Accessing a received share
+
+The ReceivingServer SHOULD provide the recipient with some interface to access the received
+`opengeomesh` share.
+
+To support these interfaces the ReceivingServer sends corresponding requests to the SendingServer
+using the URI from the received share in `protocol["opengeomesh"].uri`. If this URI is relative it
+needs to be based relative to the endpoint published by the SendingServer via `Discovery` at
+`resourceTypes['name' == "ogcapi"].protocols["opengeomesh"]`.
+
+Requests to this endpoint MUST be authenticated using the secret provided in the share 
+`protocol["opengeomesh"].sharedSecret` aus  `Authentication: Bearer` Header.
+<!-- TODO TOKEN authentication -->
+<!-- TODO clarify if resource requests should also be signed -->
+
+To minimize transfer volume and load Cache Headers SHOULD be respected if sent by the SendingServer.
+<!-- TODO reference Cache HEADERs Spec -->
+
+If the ReceivingServer needs to provide an OGC API for the share to the recipient, the links in the 
+OGC API Payloads MUST be re-written to point to the ReceivingServer.
 
 ### 4.3 Accepting, Declining or Deleting a Share
 
