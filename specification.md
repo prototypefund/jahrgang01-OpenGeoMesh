@@ -224,9 +224,19 @@ OpenGeoMesh Shares can be sent to supporting OCM Servers as follows:
 
 ### 4.2 Providing access to a shared resource
 
-TODO
+The SendingServer needs to provide access to the shared resource to the ReceivingServer. This can
+be delegated to separate services by providing an absolute URI in the share, or by providing an
+absolute URI to that service in Discovery via `protocol["opengeomesh"].uri`.
 
-### 4.2 Accessing a received share
+Requests MUST be authorized using the sharedSecret as `Authentication: Bearer` Header.
+
+Responses to the ReceivingServer SHOULD contain appropriate Cache Headers to minimized transfer
+volume and reduce load. 
+
+For `"ogcapi"` shares the contained links MUST point the endpoint via which the resource is
+accessed.
+
+### 4.3 Accessing a received share
 
 The ReceivingServer SHOULD provide the recipient with some interface to access the received
 `opengeomesh` share.
@@ -237,9 +247,9 @@ needs to be based relative to the endpoint published by the SendingServer via `D
 `resourceTypes['name' == "ogcapi"].protocols["opengeomesh"]`.
 
 Requests to this endpoint MUST be authenticated using the secret provided in the share 
-`protocol["opengeomesh"].sharedSecret` aus  `Authentication: Bearer` Header.
+`protocol["opengeomesh"].sharedSecret` as `Authentication: Bearer` Header.
 <!-- TODO TOKEN authentication -->
-<!-- TODO clarify if resource requests should also be signed -->
+<!-- TODO clarify if resource requests should also be signed, my take: no -->
 
 To minimize transfer volume and load Cache Headers SHOULD be respected if sent by the SendingServer.
 <!-- TODO reference Cache HEADERs Spec -->
@@ -247,11 +257,11 @@ To minimize transfer volume and load Cache Headers SHOULD be respected if sent b
 If the ReceivingServer needs to provide an OGC API for the share to the recipient, the links in the 
 OGC API Payloads MUST be re-written to point to the ReceivingServer.
 
-### 4.3 Accepting, Declining or Deleting a Share
+### 4.4 Accepting, Declining or Deleting a Share
 
-TODO
+Incoming shares can be accepted, declined or deleted using OCM Notifications. See TODO ...
 
-## 4.4. Situation Map Representation
+### 4.5. Situation Map Representation
 
 Maps exchanged under OpenGeoMesh follow SDXF’s GeoJSON conventions:
 
@@ -264,9 +274,10 @@ their internal UI/workflows.
 
 ## 5. Security Considerations
 
+* HTTP Signatures
 * Federation uses secure share negotiation
 * Data access adheres to HTTPS/TLS and API token practices
-* Optional additional controls (OAuth2, mTLS) as implemented
+* Optionally maintain an allowlist of OGM Servers which are acceptable to send / receive shares.
 
 ## 6. Compliance Criteria
 
