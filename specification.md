@@ -261,17 +261,6 @@ OGC API Payloads MUST be re-written to point to the ReceivingServer.
 
 Incoming shares can be accepted, declined or deleted using OCM Notifications. See TODO ...
 
-### 4.5. Situation Map Representation
-
-Maps exchanged under OpenGeoMesh follow SDXF’s GeoJSON conventions:
-
-* Use of standard GeoJSON types (Point, LineString, FeatureCollection)
-* Schema constraints defined by `situationmap.schema.json`
-* UUIDs used for unique feature identification within the situation map ([GitHub][3])
-
-This allows clients retrieving OGC API data to parse situation maps reliably and integrate them into 
-their internal UI/workflows.
-
 ## 5. Security Considerations
 
 * HTTP Signatures
@@ -279,15 +268,19 @@ their internal UI/workflows.
 * Data access adheres to HTTPS/TLS and API token practices
 * Optionally maintain an allowlist of OGM Servers which are acceptable to send / receive shares.
 
-## 6. Compliance Criteria
+## 7. Standard evolution 
 
-An implementation is considered **OpenGeoMesh-compliant** if it:
+While OpenGeoMesh prioritizes stability and interoperability, it is important to us to evolve with
+future requirements and to fix existing shortcomings. 
 
-1. Supports OpenCloudMesh share negotiation
-2. Serves or consumes geospatial data via OGC API
-3. Produces/consumes SDXF GeoJSON-based map representations
+You are free to extend the existing standard in a backwards compatible way. It's recommended to base
+additional features on the existing set of backing standards, e.g. by adding OGC API building blocks.
+To avoid fragmentation and ensure interoperability, discuss your changes in our channel or create an 
+issue for incorporation in OpenGeoMesh.
+Breaking changes are possible when approved by a significant portion of implementers.
 
-## 7. References
+
+## 8. References
 
 * OpenGeoMesh official site — federated map sharing protocol description ([opengeomesh.org][1])
 * OpenGeoMesh concept draft — share and API integration ([opengeomesh.org][2])
