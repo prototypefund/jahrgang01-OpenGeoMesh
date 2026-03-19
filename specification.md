@@ -1,17 +1,31 @@
 
 # OpenGeoMesh Protocol — Specification (Draft)
 
-**Version:** 0.1
+
+**Version:** 0.1 ([Latest](https://opengeomesh.org/spec))
 
 **Status:** Informational Draft
 
-[1. Introduction](#1-introduction)
+<!--toc:start-->
+- [OpenGeoMesh Protocol — Specification (Draft)](#opengeomesh-protocol-specification-draft)
+  - [1. Introduction](#1-introduction)
+  - [2. Scope](#2-scope)
+  - [3. Standards Dependencies](#3-standards-dependencies)
+    - [3.1 OpenCloudMesh](#31-opencloudmesh)
+    - [3.2 OGC API – Features](#32-ogc-api-features)
+    - [3.3 Situation Data Exchange Format (SDXF)](#33-situation-data-exchange-format-sdxf)
+  - [4. Protocol Concepts](#4-protocol-concepts)
+    - [4.1 Share Negotiation](#41-share-negotiation)
+    - [4.2 Providing access to a shared resource](#42-providing-access-to-a-shared-resource)
+    - [4.3 Accessing a received share](#43-accessing-a-received-share)
+    - [4.4 Accepting, Declining or Deleting a Share](#44-accepting-declining-or-deleting-a-share)
+  - [5. Security Considerations](#5-security-considerations)
+    - [5.1 Transfer Encryption](#51-transfer-encryption)
+    - [5.2 Request Authentication](#52-request-authentication)
+  - [6. Standard evolution](#6-standard-evolution)
+  - [7. References](#7-references)
+<!--toc:end-->
 
-[2. Scope](#2-scope)
-
-[3. Standards Dependencies](#3-standards-dependencies)
-
-[4. Protocol Concepts](#4-protocol-concepts)
 
 ## 1. Introduction
 
@@ -267,12 +281,25 @@ Notification to delete a share.
 
 ## 5. Security Considerations
 
-* HTTP Signatures
-* Federation uses secure share negotiation
-* Data access adheres to HTTPS/TLS and API token practices
-* Optionally maintain an allowlist of OGM Servers which are acceptable to send / receive shares.
+### 5.1 Transfer Encryption
 
-## 7. Standard evolution 
+All requests between OGM Servers MUST be encrypted using HTTPS as requests contain the shared
+secret for accessing and modifying a share either in the payload when creating a new share or in the
+Authentication header when accessing a share.
+
+### 5.2 Request Authentication
+
+OGM Servers receive unsolicited requests to create and modify shares. The origin of these requests
+MUST be authenticated via HTTP Signatures as specified in [OCM](https://datatracker.ietf.org/doc/html/draft-ietf-ocm-open-cloud-mesh-04#name-appendix-b-jwks-and-http-si).
+Public Keys from remote OGM Servers MUST be resolved using HTTPS to validate their origin.
+
+### 5.3. Network separation
+
+Users on your instance can send shares to recipients on arbitrary origns. This can be abused to 
+probe hosts in your local network. Avoid this by placing the OGM Server in a DMZ or by restricting 
+recipients to origins on an allowlist.
+
+## 6. Standard evolution 
 
 While OpenGeoMesh prioritizes stability and interoperability, it is important to us to evolve with
 future requirements and to fix existing shortcomings. 
@@ -284,7 +311,7 @@ issue for incorporation in OpenGeoMesh.
 Breaking changes are possible when approved by a significant portion of implementers.
 
 
-## 8. References
+## 7. References
 
 * OpenGeoMesh official site — federated map sharing protocol description ([opengeomesh.org][1])
 * OpenGeoMesh concept draft — share and API integration ([opengeomesh.org][2])
