@@ -7,7 +7,6 @@
 **Status:** Informational Draft
 
 <!--toc:start-->
-- [OpenGeoMesh Protocol — Specification (Draft)](#opengeomesh-protocol-specification-draft)
   - [1. Introduction](#1-introduction)
   - [2. Scope](#2-scope)
   - [3. Standards Dependencies](#3-standards-dependencies)
@@ -22,6 +21,7 @@
   - [5. Security Considerations](#5-security-considerations)
     - [5.1 Transfer Encryption](#51-transfer-encryption)
     - [5.2 Request Authentication](#52-request-authentication)
+    - [5.3. Network separation](#53-network-separation)
   - [6. Standard evolution](#6-standard-evolution)
   - [7. References](#7-references)
 <!--toc:end-->
