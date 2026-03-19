@@ -259,7 +259,11 @@ OGC API Payloads MUST be re-written to point to the ReceivingServer.
 
 ### 4.4 Accepting, Declining or Deleting a Share
 
-Incoming shares can be accepted, declined or deleted using OCM Notifications. See TODO ...
+Incoming shares can be accepted, declined or deleted using OCM Notifications. 
+
+See OCM [Share Acceptance Notification](https://datatracker.ietf.org/doc/html/draft-ietf-ocm-open-cloud-mesh-04#name-share-acceptance-notificati)
+for accepting or declining a share. Use the [`SHARE_UNSHARED`](https://datatracker.ietf.org/doc/html/draft-ietf-ocm-open-cloud-mesh-04#name-share-deletion)
+Notification to delete a share.
 
 ## 5. Security Considerations
 
