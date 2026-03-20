@@ -66,14 +66,14 @@ sequenceDiagram
         SendingServer ->> ReceivingServer: NewShare
 
         participant MapClient
-        actor Receiver
-        ReceivingServer -) Receiver: Notify Receiver of Share
+        actor Recipient 
+        ReceivingServer -) Recipient: Notify Recipient of Share
 
-        Receiver -->> ReceivingServer: Accept Share
+        Recipient -->> ReceivingServer: Accept Share
         ReceivingServer -->> SendingServer: Acceptance Notification
     end
 
-    Receiver ->> MapClient: Access Share
+    Recipient ->> MapClient: Access Share
     rect rgb(200, 200, 200)
         note right of OGC_API_Server: OGC API
         MapClient ->> ReceivingServer: Get collection
@@ -87,7 +87,7 @@ sequenceDiagram
         opt SDXF
             MapClient -->> MapClient: Render SDXF
         end
-        MapClient -->> Receiver: Map Display
+        MapClient -->> Recipient: Map Display
 ```
 
 ## 3. Standards Dependencies
