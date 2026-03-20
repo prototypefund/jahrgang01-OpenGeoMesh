@@ -46,11 +46,11 @@ model; instead it builds on:
 Typical flow:
 
 * A sender shares access to a specific map collection from the Sending Server via a OpenCloudMesh
-  share containing metadata and access credentials
-* The receiver accepts via OpenCloudMesh protocol
-* The receiver fetches shared map data via OGC API endpoints on the Receiving Server. The Receiving
-  Server proxies OGC API requests to the Sending Server using the Share Credentials.
-* Shared situation maps are rendered using the SituationDataXchangeFormat.
+  share containing metadata and access credentials ([4.1](#4-1-share-negotiation))
+* The receiver accepts via OpenCloudMesh protocol. ([4.4](#4-4-accepting-declining-or-deleting-a-share))
+* The receiver fetches shared map data via OGC API endpoints on the Receiving Server. ([4.2](#4-2-providing-access-to-a-shared-resource))
+* The Receiving Server proxies OGC API requests to the Sending Server using the Share Credentials ([4.3](#4-3-accessing-a-received-share))
+* Shared situation maps are rendered using the SituationDataXchangeFormat ([3.3](#33-situation-data-exchange-format-sdxf))
 
 ```mermaid
 sequenceDiagram
