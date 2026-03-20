@@ -53,6 +53,9 @@ Typical flow:
 * Shared situation maps are rendered using the SituationDataXchangeFormat ([3.3](#33-situation-data-exchange-format-sdxf))
 
 ```mermaid
+---
+title: OpenGeoMesh Typical Share Flow
+---
 sequenceDiagram
     actor Sender
     participant OGC_API_Server@{ "type" : "database" }
