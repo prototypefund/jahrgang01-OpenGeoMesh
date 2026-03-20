@@ -10,19 +10,19 @@
   - [1. Introduction](#1-introduction)
   - [2. Scope](#2-scope)
   - [3. Standards Dependencies](#3-standards-dependencies)
-    - [3.1 OpenCloudMesh](#31-opencloudmesh)
-    - [3.2 OGC API – Features](#32-ogc-api-features)
+    - [3.1 OpenCloudMesh](#3-1-opencloudmesh)
+    - [3.2 OGC API – Features](#3-2-ogc-api-features)
     - [3.3 Situation Data Exchange Format (SDXF)](#33-situation-data-exchange-format-sdxf)
   - [4. Protocol Concepts](#4-protocol-concepts)
-    - [4.1 Share Negotiation](#41-share-negotiation)
-    - [4.2 Providing access to a shared resource](#42-providing-access-to-a-shared-resource)
-    - [4.3 Accessing a received share](#43-accessing-a-received-share)
-    - [4.4 Accepting, Declining or Deleting a Share](#44-accepting-declining-or-deleting-a-share)
+    - [4.1 Share Negotiation](#4-1-share-negotiation)
+    - [4.2 Providing access to a shared resource](#4-2-providing-access-to-a-shared-resource)
+    - [4.3 Accessing a received share](#4-3-accessing-a-received-share)
+    - [4.4 Accepting, Declining or Deleting a Share](#4-4-accepting-declining-or-deleting-a-share)
   - [5. Security Considerations](#5-security-considerations)
-    - [5.1 Transfer Encryption](#51-transfer-encryption)
-    - [5.2 Request Authentication](#52-request-authentication)
-    - [5.3. Network separation](#53-network-separation)
-  - [6. Standard evolution](#6-standard-evolution)
+    - [5.1 Transfer Encryption](#5-1-transfer-encryption)
+    - [5.2 Request Authentication](#5-2-request-authentication)
+    - [5.3. Network separation](#5-3-network-separation)
+  - [6. Change Management](#6-change-management)
   - [7. References](#7-references)
 <!--toc:end-->
 
@@ -299,7 +299,7 @@ Users on your instance can send shares to recipients on arbitrary origns. This c
 probe hosts in your local network. Avoid this by placing the OGM Server in a DMZ or by restricting 
 recipients to origins on an allowlist.
 
-## 6. Standard evolution 
+## 6. Change Management 
 
 While OpenGeoMesh prioritizes stability and interoperability, it is important to us to evolve with
 future requirements and to fix existing shortcomings. 
@@ -307,8 +307,18 @@ future requirements and to fix existing shortcomings.
 You are free to extend the existing standard in a backwards compatible way. It's recommended to base
 additional features on the existing set of backing standards, e.g. by adding OGC API building blocks.
 To avoid fragmentation and ensure interoperability, discuss your changes in our channel or create an 
-issue for incorporation in OpenGeoMesh.
-Breaking changes are possible when approved by a significant portion of implementers.
+[issue](https://codeberg.org/OpenGeoMesh/OpenGeoMesh/issues) for incorporation in OpenGeoMesh.
+
+Notable topics currently in discussion are:
+ 
+* [Realtime Collaboration](https://codeberg.org/OpenGeoMesh/OpenGeoMesh/issues/32)
+* [Referencing and Sharing of additional resources](https://codeberg.org/OpenGeoMesh/OpenGeoMesh/issues/31)
+* [Using the OCM Token Flow instead of shared secrets](https://codeberg.org/OpenGeoMesh/OpenGeoMesh/issues/33)
+
+Breaking changes are possible when approved by a significant portion of implementers and will result
+in a new major version of this specification document.
+
+
 
 
 ## 7. References
