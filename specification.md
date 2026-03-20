@@ -128,8 +128,8 @@ OpenGeoMesh only mandates the Encoding [JSON](https://docs.ogc.org/DRAFTS/20-024
 collections and [GeoJSON](https://docs.ogc.org/is/17-069r4/17-069r4.html#_requirements_class_geojson)
 for items.
 
-> See the [OGC API Workshop](https://ogcapi-workshop.ogc.org/api-deep-dive/features/) for an approachable
-> summary. Existing implementations can be found at [](https://features.developer.ogc.org/#implementations).
+> [!INFO] See the [OGC API Workshop](https://ogcapi-workshop.ogc.org/api-deep-dive/features/) for an approachable
+> summary. Existing implementations can be found at <https://features.developer.ogc.org/#implementations>.
 
 
 ### 3.3 Situation Data Exchange Format (SDXF)
