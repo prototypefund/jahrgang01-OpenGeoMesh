@@ -170,7 +170,7 @@ collections.
 
     OpenGeoMesh defines the new `ResourceType` `"ogcapi"` which represents an individual OGC API
     collection which can be shared. This includes the collection details as well as all subresources
-    of this collection like the content and the /items subpath.
+    of this collection like the content and the `/items` subpath.
 
 * Protocol `opengeomesh`
 
