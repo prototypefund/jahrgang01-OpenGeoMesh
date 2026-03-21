@@ -184,6 +184,7 @@ collections.
 Support for the `opengeomesh` protocol and `ogcapi` resources MUST be advertised via the Discovery 
 Endpoint at https://fqdn/.well-known/ocm
 
+#### Discovery Payload Example
 ```json
 {
   "enabled": true,
@@ -216,6 +217,7 @@ Endpoint at https://fqdn/.well-known/ocm
 
 OpenGeoMesh Shares can be sent to supporting OCM Servers as follows:
 
+#### New Share Example
 ```json
 {
     "name": "Collection Title",
